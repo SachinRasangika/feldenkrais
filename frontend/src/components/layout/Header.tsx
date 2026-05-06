@@ -9,6 +9,12 @@ import {
   XCircleIcon } from
 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+
+/** Homepage uses full-bleed immersive hero — nav is light on transparent bar until scroll. */
+function heroTopIsDark(pathname: string): boolean {
+  return pathname === '/';
+}
+
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -63,14 +69,14 @@ export function Header() {
     if (typeof window !== 'undefined')
     localStorage.setItem('mi_announce_dismissed', '1');
   };
-  // Always solid after a tiny scroll OR when mobile menu is open — fixes
-  // navbar invisibility when scrolling over dark sections.
+  // Solid bar after scroll or mobile menu — readable over any section.
   const solid = isScrolled || mobileMenuOpen;
+  const onDarkHero = heroTopIsDark(location.pathname);
   const wrapperBg = solid ?
-  'bg-offwhite/98 backdrop-blur-lg shadow-[0_1px_0_rgba(0,0,0,0.05)]' :
+  'bg-offwhite border-b border-slate/10 shadow-[0_1px_0_rgba(44,62,80,0.04)]' :
   'bg-transparent';
-  const textColor = solid ? 'text-slate' : 'text-offwhite';
-  const subtleBorder = solid ? 'border-slate/15' : 'border-offwhite/30';
+  const textColor =
+  solid ? 'text-slate' : onDarkHero ? 'text-offwhite' : 'text-slate';
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
       {/* Announcement bar — part of the fixed wrapper so it never floats */}
@@ -130,10 +136,10 @@ export function Header() {
             className={`flex items-center gap-2.5 z-50 relative ${mobileMenuOpen ? 'text-slate' : textColor} transition-colors duration-300`}>
             
             <span
-              className={`w-2.5 h-2.5 rotate-45 ${solid || mobileMenuOpen ? 'bg-sage' : 'bg-sage-light'}`} />
+              className={`w-2.5 h-2.5 rotate-45 ${solid || mobileMenuOpen ? 'bg-sage' : onDarkHero ? 'bg-sage-light' : 'bg-sage'}`} />
             
             <span className="font-serif text-xl sm:text-2xl tracking-tight">
-              Movement Institute
+              Feldenkrais Institute
             </span>
           </Link>
 
@@ -149,7 +155,7 @@ export function Header() {
                   {link.name}
                   {isActive &&
                   <span
-                    className={`absolute -bottom-1 left-0 right-0 h-px ${solid ? 'bg-sage' : 'bg-sage-light'}`} />
+                    className={`absolute -bottom-1 left-0 right-0 h-px ${solid || !onDarkHero ? 'bg-sage' : 'bg-sage-light'}`} />
 
                   }
                 </Link>);
@@ -157,13 +163,13 @@ export function Header() {
             })}
 
             <span
-              className={`w-px h-4 ${solid ? 'bg-slate/20' : 'bg-offwhite/25'}`} />
+              className={`w-px h-4 ${solid ? 'bg-slate/20' : onDarkHero ? 'bg-offwhite/25' : 'bg-slate/25'}`} />
             
 
             {isAuthenticated ?
             <Link
               to={isAdmin ? '/admin' : '/app'}
-              className={`flex items-center gap-2 text-[13px] font-medium px-4 py-2 rounded-full transition-all ${solid ? 'bg-slate text-offwhite hover:bg-slate/90' : 'bg-offwhite text-slate hover:bg-sage hover:text-offwhite'}`}>
+              className={`flex items-center gap-2 text-[13px] font-medium px-4 py-2 rounded-full transition-all ${solid ? 'bg-slate text-offwhite hover:bg-slate/90' : onDarkHero ? 'bg-offwhite text-slate hover:bg-sage hover:text-offwhite' : 'bg-slate text-offwhite hover:bg-slate/90'}`}>
               
                 <UserIcon size={13} />
                 {isAdmin ? 'Admin' : 'Open app'}
@@ -171,7 +177,7 @@ export function Header() {
 
             <Link
               to="/login"
-              className={`text-[13px] font-medium px-4 py-2 rounded-full transition-all border ${solid ? 'border-slate/25 text-slate hover:bg-slate hover:text-offwhite hover:border-slate' : 'border-offwhite/30 text-offwhite hover:bg-offwhite hover:text-slate'}`}>
+              className={`text-[13px] font-medium px-4 py-2 rounded-full transition-all border ${solid ? 'border-slate/25 text-slate hover:bg-slate hover:text-offwhite hover:border-slate' : onDarkHero ? 'border-offwhite/35 text-offwhite hover:bg-offwhite hover:text-slate' : 'border-slate/30 text-slate hover:bg-slate hover:text-offwhite hover:border-slate'}`}>
               
                 Sign in
               </Link>

@@ -114,7 +114,7 @@ export function AdminLayout() {
   <aside className="w-60 bg-white border-r border-slate/10 flex flex-col h-full">
       <div className="px-6 py-5 border-b border-slate/10">
         <Link to="/admin" className="font-serif text-lg text-slate block">
-          Movement Institute
+          Feldenkrais Institute
         </Link>
         <div className="flex items-center gap-1.5 mt-1">
           <ShieldIcon size={9} className="text-sage" />

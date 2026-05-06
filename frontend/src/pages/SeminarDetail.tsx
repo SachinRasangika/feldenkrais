@@ -10,7 +10,9 @@ import {
   UserIcon,
   ArrowLeftIcon,
   XIcon,
-  CheckCircle2Icon } from
+  CheckCircle2Icon,
+  ClockIcon,
+  LayersIcon } from
 'lucide-react';
 export function SeminarDetail() {
   const { id } = useParams();
@@ -70,36 +72,28 @@ export function SeminarDetail() {
         <div className="lg:col-span-2 space-y-8">
           <div>
             <h2 className="text-2xl font-serif text-slate mb-4">
-              About this Seminar
+              About this seminar
             </h2>
             <p className="text-slate/70 font-light leading-relaxed text-lg">
               {seminar.description}
-            </p>
-            <p className="text-slate/70 font-light leading-relaxed text-lg mt-4">
-              Join us for this immersive experience where we will explore the
-              intricate connections between movement, awareness, and the nervous
-              system. Through a series of guided lessons, you will discover new
-              pathways for ease and efficiency in your daily life.
             </p>
           </div>
 
           <div>
             <h2 className="text-2xl font-serif text-slate mb-4">
-              What You Will Learn
+              What you will learn
             </h2>
             <ul className="space-y-3">
-              {[
-              'Identify habitual movement patterns that cause strain',
-              'Develop a more refined sense of kinesthetic awareness',
-              'Learn practical tools to reduce pain and tension',
-              'Experience deep relaxation and nervous system regulation'].
-              map((item, i) =>
+              {seminar.highlights.map((item, i) =>
               <li
                 key={i}
-                className="flex items-start text-slate/70 font-light">
+                className="flex items-start gap-3 text-slate/70 font-light leading-relaxed">
                 
-                  <div className="w-1.5 h-1.5 rounded-full bg-sage mt-2 mr-3 flex-shrink-0" />
-                  {item}
+                  <CheckCircle2Icon
+                  className="mt-0.5 h-5 w-5 shrink-0 text-sage"
+                  strokeWidth={1.75} />
+                  
+                  <span>{item}</span>
                 </li>
               )}
             </ul>
@@ -120,11 +114,28 @@ export function SeminarDetail() {
                   className="text-sage flex-shrink-0 mt-0.5" />
                 
                 <div>
-                  <div className="font-medium text-slate">Date & Time</div>
+                  <div className="font-medium text-slate">Dates</div>
                   <div>{seminar.date}</div>
-                  <div className="text-sm text-slate/50">
-                    10:00 AM - 5:00 PM
-                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <ClockIcon
+                  size={20}
+                  className="text-sage flex-shrink-0 mt-0.5" />
+                
+                <div>
+                  <div className="font-medium text-slate">Duration</div>
+                  <div>{seminar.duration}</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <LayersIcon
+                  size={20}
+                  className="text-sage flex-shrink-0 mt-0.5" />
+                
+                <div>
+                  <div className="font-medium text-slate">Format</div>
+                  <div>{seminar.format}</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -145,8 +156,12 @@ export function SeminarDetail() {
                 <div>
                   <div className="font-medium text-slate">Instructor</div>
                   <div>{seminar.instructor}</div>
+                  <div className="text-sm text-slate/55">{seminar.instructorRole}</div>
                 </div>
               </div>
+              <p className="text-sm text-sage font-medium pt-1">
+                {seminar.spotsAvailable} spots remaining
+              </p>
             </div>
 
             <Button className="w-full" onClick={() => setIsModalOpen(true)}>

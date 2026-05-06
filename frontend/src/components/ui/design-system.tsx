@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 /**
- * Movement Institute — Design System Primitives
+ * Feldenkrais Institute — Design System Primitives
  * Use these across every marketing page for guaranteed consistency.
  *
  * Tokens:
@@ -13,6 +13,9 @@ import { motion } from 'framer-motion';
  */
 export const IMAGES = {
   // Wide hero / banner imagery
+  /** Homepage immersive hero — calm, floor-based mindful movement (Awareness Through Movement tone). */
+  heroHome:
+  'https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&q=85&w=2400',
   heroFlow:
   'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=2400',
   heroStillness:
@@ -197,7 +200,140 @@ interface HeroProps {
   actions?: React.ReactNode;
   variant?: 'split' | 'centered' | 'immersive';
   align?: 'left' | 'center';
+  /** Extra sage/clay wash on immersive heroes (e.g. homepage). */
+  immersiveTint?: boolean;
+  /** Immersive only: cycle these backgrounds (e.g. homepage carousel). */
+  immersiveRotatingImages?: string[];
+  /** Immersive only: ms between slides (default 5000). */
+  immersiveRotateIntervalMs?: number;
 }
+
+function ImmersiveHero({
+  slides,
+  rotateMs,
+  immersiveTint,
+  eyebrow,
+  title,
+  subtitle,
+  badge,
+  actions,
+  align
+}: {
+  slides: string[];
+  rotateMs: number;
+  immersiveTint: boolean;
+  eyebrow?: string;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  badge?: React.ReactNode;
+  actions?: React.ReactNode;
+  align: 'left' | 'center';
+}) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const id = window.setInterval(
+      () => setActive((i) => (i + 1) % slides.length),
+      rotateMs
+    );
+    return () => window.clearInterval(id);
+  }, [slides.length, rotateMs]);
+
+  return (
+    <section className="relative w-full bg-slate text-offwhite overflow-hidden pt-32 sm:pt-36 lg:pt-40">
+      <div className="absolute inset-0">
+        {slides.map((src, i) =>
+        <img
+          key={src}
+          src={src}
+          alt=""
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-out ${i === active ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`} />
+
+        )}
+        <div className="absolute inset-0 z-[2] bg-black/45 pointer-events-none" />
+        <div className={`absolute inset-0 z-[2] pointer-events-none ${immersiveTint ? 'bg-slate/88' : 'bg-slate/75'}`} />
+        <div className="absolute inset-0 z-[2] bg-gradient-to-b from-slate/55 via-slate/40 to-slate pointer-events-none" />
+        {immersiveTint &&
+        <>
+            <div className="absolute inset-0 z-[2] bg-gradient-to-br from-sage/30 via-slate/35 to-clay/25 mix-blend-soft-light pointer-events-none" aria-hidden />
+            <div className="absolute inset-0 z-[2] bg-slate/55 pointer-events-none" aria-hidden />
+          </>
+        }
+      </div>
+      <Container size="wide" className="relative z-10 py-20 md:py-32 lg:py-40">
+        <div
+          className={`${align === 'center' ? 'text-center mx-auto' : ''} max-w-4xl`}>
+          
+          {badge && <div className="mb-8">{badge}</div>}
+          {eyebrow &&
+          <Eyebrow light className="mb-6">
+              {eyebrow}
+            </Eyebrow>
+          }
+          <motion.h1
+            initial={{
+              opacity: 0,
+              y: 30
+            }}
+            animate={{
+              opacity: 1,
+              y: 0
+            }}
+            transition={{
+              duration: 1,
+              ease: 'easeOut',
+              delay: 0.1
+            }}
+            className="font-serif tracking-tight leading-[0.95] text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[8.5rem] mb-6 md:mb-8 drop-shadow-[0_4px_28px_rgba(0,0,0,0.55)]">
+            
+            {title}
+          </motion.h1>
+          {subtitle &&
+          <motion.p
+            initial={{
+              opacity: 0,
+              y: 20
+            }}
+            animate={{
+              opacity: 1,
+              y: 0
+            }}
+            transition={{
+              duration: 0.9,
+              ease: 'easeOut',
+              delay: 0.3
+            }}
+            className="text-lg sm:text-xl md:text-2xl text-offwhite/95 font-light max-w-2xl leading-relaxed mb-10 drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+            
+              {subtitle}
+            </motion.p>
+          }
+          {actions &&
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 20
+            }}
+            animate={{
+              opacity: 1,
+              y: 0
+            }}
+            transition={{
+              duration: 0.9,
+              ease: 'easeOut',
+              delay: 0.5
+            }}
+            className={`flex flex-col sm:flex-row gap-4 sm:gap-6 ${align === 'center' ? 'sm:justify-center' : ''}`}>
+            
+              {actions}
+            </motion.div>
+          }
+        </div>
+      </Container>
+    </section>);
+
+}
+
 export function Hero({
   eyebrow,
   title,
@@ -206,94 +342,28 @@ export function Hero({
   badge,
   actions,
   variant = 'split',
-  align = 'left'
+  align = 'left',
+  immersiveTint = false,
+  immersiveRotatingImages,
+  immersiveRotateIntervalMs = 5000
 }: HeroProps) {
   if (variant === 'immersive') {
+    const slides =
+    immersiveRotatingImages && immersiveRotatingImages.length > 0 ?
+    immersiveRotatingImages :
+    [image];
     return (
-      <section className="relative w-full bg-slate text-offwhite overflow-hidden pt-32 sm:pt-36 lg:pt-40">
-        <div className="absolute inset-0">
-          <img
-            src={image}
-            alt=""
-            className="w-full h-full object-cover object-center" />
-          
-          <div className="absolute inset-0 bg-slate/70" />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate/40 via-transparent to-slate" />
-        </div>
-        <Container
-          size="wide"
-          className="relative z-10 py-20 md:py-32 lg:py-40">
-          
-          <div
-            className={`${align === 'center' ? 'text-center mx-auto' : ''} max-w-4xl`}>
-            
-            {badge && <div className="mb-8">{badge}</div>}
-            {eyebrow &&
-            <Eyebrow light className="mb-6">
-                {eyebrow}
-              </Eyebrow>
-            }
-            <motion.h1
-              initial={{
-                opacity: 0,
-                y: 30
-              }}
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
-              transition={{
-                duration: 1,
-                ease: 'easeOut',
-                delay: 0.1
-              }}
-              className="font-serif tracking-tight leading-[0.95] text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[8.5rem] mb-6 md:mb-8">
-              
-              {title}
-            </motion.h1>
-            {subtitle &&
-            <motion.p
-              initial={{
-                opacity: 0,
-                y: 20
-              }}
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
-              transition={{
-                duration: 0.9,
-                ease: 'easeOut',
-                delay: 0.3
-              }}
-              className="text-lg sm:text-xl md:text-2xl text-offwhite/80 font-light max-w-2xl leading-relaxed mb-10">
-              
-                {subtitle}
-              </motion.p>
-            }
-            {actions &&
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 20
-              }}
-              animate={{
-                opacity: 1,
-                y: 0
-              }}
-              transition={{
-                duration: 0.9,
-                ease: 'easeOut',
-                delay: 0.5
-              }}
-              className={`flex flex-col sm:flex-row gap-4 sm:gap-6 ${align === 'center' ? 'sm:justify-center' : ''}`}>
-              
-                {actions}
-              </motion.div>
-            }
-          </div>
-        </Container>
-      </section>);
+      <ImmersiveHero
+        slides={slides}
+        rotateMs={immersiveRotateIntervalMs}
+        immersiveTint={immersiveTint}
+        eyebrow={eyebrow}
+        title={title}
+        subtitle={subtitle}
+        badge={badge}
+        actions={actions}
+        align={align} />);
+
 
   }
   if (variant === 'centered') {
@@ -550,9 +620,9 @@ export function MarqueeStrip({
 }: {words: string[];tone?: 'dark' | 'light';}) {
   const bg =
   tone === 'dark' ?
-  'bg-slate text-offwhite/60' :
+  'bg-slate text-offwhite border-y border-offwhite/10' :
   'bg-offwhite text-slate/60 border-y border-slate/10';
-  const dot = tone === 'dark' ? 'bg-sage-light/60' : 'bg-sage';
+  const dot = tone === 'dark' ? 'bg-sage-light' : 'bg-sage';
   const list = [...words, ...words]; // duplicate for seamless loop
   return (
     <div className={`${bg} overflow-hidden py-6 md:py-8`}>
@@ -565,8 +635,8 @@ export function MarqueeStrip({
         
         {list.map((w, i) =>
         <span key={i} className="flex items-center gap-10 md:gap-16">
-            <span className="italic">{w}</span>
-            <span className={`w-2 h-2 rounded-full ${dot}`} />
+            <span className={`italic ${tone === 'dark' ? 'text-offwhite/95' : ''}`}>{w}</span>
+            <span className={`w-2 h-2 shrink-0 rounded-full ${dot}`} />
           </span>
         )}
       </div>

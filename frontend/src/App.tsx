@@ -119,10 +119,16 @@ function LegacyLessonRedirect() {
   const id = path.split('/').pop();
   return <Navigate to={`/app/lesson/${id}`} replace />;
 }
+function routerBasename(): string | undefined {
+  const base = import.meta.env.BASE_URL;
+  if (base === '/') return undefined;
+  return base.endsWith('/') ? base.slice(0, -1) : base;
+}
+
 export function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename()}>
         <ScrollToTop />
         <AppRoutes />
       </BrowserRouter>

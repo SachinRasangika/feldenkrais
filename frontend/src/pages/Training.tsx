@@ -89,20 +89,19 @@ export function Training() {
   `w-full p-3 md:p-4 text-base md:text-lg border-b-2 bg-transparent focus:outline-none transition-colors ${err ? 'border-red-400 text-red-900' : 'border-slate/20 focus:border-sage text-slate'}`;
   return (
     <PageTransition>
-      {/* 1. HERO */}
+      {/* 1. HERO — centered + image band (same layout as Seminars, Method, etc.) */}
       <Hero
-        variant="immersive"
+        variant="centered"
         image={IMAGES.training}
         badge={
         <PillBadge tone="sage" dot>
-            Now Enrolling — 2026 Cohort
+            Now enrolling — 2026 cohort
           </PillBadge>
         }
-        eyebrow="Professional Certification"
+        eyebrow="Professional certification"
         title={
         <span>
-            Master the <em className="italic text-sage-light">art</em> of
-            movement.
+            Master the <em className="italic text-sage">art</em> of movement.
           </span>
         }
         subtitle="A 4-year journey to become a certified practitioner. Deepen your own somatic awareness while learning to facilitate profound change in others." />
@@ -247,10 +246,8 @@ export function Training() {
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000')] opacity-10 mix-blend-overlay bg-cover bg-center" />
         <Container size="tight" className="relative z-10 text-center">
           <AwardIcon
-            className="mx-auto text-offwhite mb-6 md:mb-8"
-            size={48}
-            strokeWidth={1}
-            className="md:w-16 md:h-16" />
+            className="mx-auto mb-6 md:mb-8 h-12 w-12 md:h-16 md:w-16 text-offwhite"
+            strokeWidth={1} />
           
           <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-6 md:mb-8">
             Internationally Accredited

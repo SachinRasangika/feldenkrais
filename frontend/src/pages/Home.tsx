@@ -21,12 +21,52 @@ import {
   PillBadge,
   IMAGES } from
 '../components/ui/design-system';
+
+const HOW_IT_WORKS_STEPS = [
+{
+  num: '01',
+  title: 'Profile',
+  desc: 'Take the 60-second movement profile to identify your starting point.'
+},
+{
+  num: '02',
+  title: 'Path',
+  desc: 'Receive a personalized recommendation matched to your body and goals.'
+},
+{
+  num: '03',
+  title: 'Practice',
+  desc: 'Follow guided lessons with video, audio, and downloadable notes.'
+},
+{
+  num: '04',
+  title: 'Progress',
+  desc: 'Track your gains, unlock new modules, and earn certificates.'
+}] as const;
+
+/** Full-bleed homepage hero — four backgrounds, crossfades every 5s in `Hero` immersive. */
+const HOME_HERO_SLIDES = [
+IMAGES.heroHome,
+IMAGES.heroFlow,
+IMAGES.heroStillness,
+IMAGES.heroLight
+];
+
 export function Home() {
   return (
     <PageTransition>
-      {/* 1. HERO */}
+      {/* 1. HERO — immersive (full-bleed), same pattern as former Training hero */}
       <Hero
-        variant="split"
+        variant="immersive"
+        immersiveTint
+        image={IMAGES.heroHome}
+        immersiveRotatingImages={HOME_HERO_SLIDES}
+        immersiveRotateIntervalMs={5000}
+        badge={
+        <PillBadge tone="light" dot>
+            Movement for everyone
+          </PillBadge>
+        }
         eyebrow="Somatic Education"
         title={
         <span>
@@ -36,13 +76,12 @@ export function Home() {
           </span>
         }
         subtitle="A personalized approach to understanding human movement, learning, and potential."
-        image={IMAGES.heroFlow}
         actions={
         <>
             <Link to="/profile">
               <Button
               size="lg"
-              className="w-full sm:w-auto text-base px-8 py-4 shadow-xl">
+              className="w-full sm:w-auto text-base px-8 py-4 shadow-xl bg-sage text-offwhite hover:bg-sage-light">
               
                 <SparklesIcon size={18} className="mr-2" />
                 Find Your Starting Point
@@ -52,7 +91,7 @@ export function Home() {
               <Button
               variant="ghost"
               size="lg"
-              className="w-full sm:w-auto text-base px-8 py-4">
+              className="w-full sm:w-auto text-base px-8 py-4 border border-offwhite/30 text-offwhite hover:bg-offwhite/10 hover:text-offwhite">
               
                 Explore the 4-year training →
               </Button>
@@ -198,64 +237,84 @@ export function Home() {
             } />
           
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 mt-16 md:mt-24">
-            {[
-            {
-              num: '01',
-              title: 'Profile',
-              desc: 'Take the 60-second movement profile to identify your starting point.'
-            },
-            {
-              num: '02',
-              title: 'Path',
-              desc: 'Receive a personalized recommendation matched to your body and goals.'
-            },
-            {
-              num: '03',
-              title: 'Practice',
-              desc: 'Follow guided lessons with video, audio, and downloadable notes.'
-            },
-            {
-              num: '04',
-              title: 'Progress',
-              desc: 'Track your gains, unlock new modules, and earn certificates.'
-            }].
-            map((step, i) =>
-            <motion.div
-              key={i}
-              initial={{
-                opacity: 0,
-                y: 30
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0
-              }}
-              viewport={{
-                once: true,
-                margin: '-50px'
-              }}
-              transition={{
-                duration: 0.8,
-                delay: i * 0.1,
-                ease: 'easeOut'
-              }}
-              className="relative group">
-              
-                <div className="text-[6rem] md:text-[8rem] font-serif leading-none text-offwhite/5 group-hover:text-sage-light/20 transition-colors duration-500 absolute -top-10 md:-top-16 -left-4 md:-left-8 z-0">
+          <>
+            {/* Mobile: vertical spine */}
+            <div className="lg:hidden mt-16 md:mt-24 relative ml-5 border-l border-offwhite/25 pl-9 space-y-14">
+              {HOW_IT_WORKS_STEPS.map((step, i) =>
+              <motion.div
+                key={i}
+                initial={{
+                  opacity: 0,
+                  x: -12
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0
+                }}
+                viewport={{
+                  once: true,
+                  margin: '-40px'
+                }}
+                transition={{
+                  duration: 0.7,
+                  delay: i * 0.08,
+                  ease: 'easeOut'
+                }}
+                className="relative">
+                
+                <span className="absolute left-0 top-1 w-9 h-9 -translate-x-1/2 rounded-full border-2 border-offwhite/35 bg-slate text-[11px] font-semibold tracking-widest text-offwhite flex items-center justify-center ring-[6px] ring-slate">
                   {step.num}
-                </div>
-                <div className="relative z-10 pt-6 md:pt-8 border-t border-offwhite/20 group-hover:border-sage-light transition-colors duration-500">
-                  <h3 className="text-2xl md:text-3xl font-serif mb-3 text-offwhite">
+                </span>
+                <h3 className="text-2xl font-serif mb-2 text-offwhite">
+                  {step.title}
+                </h3>
+                <p className="text-offwhite/75 font-light leading-relaxed text-base">
+                  {step.desc}
+                </p>
+              </motion.div>
+              )}
+            </div>
+
+            {/* Desktop: horizontal connector through step markers */}
+            <div className="hidden lg:block mt-20 md:mt-28 relative">
+              <div className="absolute left-[12.5%] right-[12.5%] top-[22px] h-px bg-gradient-to-r from-transparent via-offwhite/35 to-transparent pointer-events-none z-0" aria-hidden />
+              <div className="grid grid-cols-4 gap-6 xl:gap-10 relative z-10">
+                {HOW_IT_WORKS_STEPS.map((step, i) =>
+                <motion.div
+                  key={i}
+                  initial={{
+                    opacity: 0,
+                    y: 24
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0
+                  }}
+                  viewport={{
+                    once: true,
+                    margin: '-50px'
+                  }}
+                  transition={{
+                    duration: 0.75,
+                    delay: i * 0.1,
+                    ease: 'easeOut'
+                  }}
+                  className="flex flex-col items-center text-center group">
+                  
+                  <span className="relative z-10 mb-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-offwhite/40 bg-slate text-[11px] font-semibold tracking-widest text-offwhite ring-[8px] ring-slate transition-[border-color] duration-300 group-hover:border-sage-light">
+                    {step.num}
+                  </span>
+                  <h3 className="text-2xl xl:text-3xl font-serif mb-3 text-offwhite">
                     {step.title}
                   </h3>
-                  <p className="text-offwhite/70 font-light leading-relaxed text-base md:text-lg">
+                  <p className="text-offwhite/75 font-light leading-relaxed text-base xl:text-lg max-w-[280px] xl:max-w-none mx-auto">
                     {step.desc}
                   </p>
-                </div>
-              </motion.div>
-            )}
-          </div>
+                </motion.div>
+                )}
+              </div>
+            </div>
+          </>
         </Container>
       </Section>
 

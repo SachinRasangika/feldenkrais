@@ -16,14 +16,14 @@ export function Faculty() {
       {/* 1. HERO */}
       <Hero
         variant="centered"
-        eyebrow="Our Educators"
+        image={IMAGES.teacher}
+        eyebrow="Our educators"
         title={
         <span>
-            The <em className="italic text-clay-light">masters</em> of movement.
+            The <em className="italic text-clay">masters</em> of movement.
           </span>
         }
-        subtitle="A global team of dedicated practitioners, scientists, and educators committed to the art and science of somatic education."
-        image={IMAGES.teacher} />
+        subtitle="A global team of practitioners, scientists, and teachers committed to somatic education — mentoring cohorts and shaping how the next generation learns to move." />
       
 
       {/* 2. FACULTY GRID */}
@@ -104,10 +104,7 @@ export function Faculty() {
             </p>
             <button className="inline-flex items-center text-lg md:text-xl font-medium text-sage hover:text-slate transition-colors pb-2 border-b-2 border-sage hover:border-slate">
               Contact Academic Director{' '}
-              <ArrowRightIcon
-                className="ml-2 md:ml-3"
-                size={20}
-                className="md:w-6 md:h-6" />
+              <ArrowRightIcon className="ml-2 md:ml-3 w-5 h-5 md:w-6 md:h-6" strokeWidth={2} />
               
             </button>
           </div>

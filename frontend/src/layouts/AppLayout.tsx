@@ -118,7 +118,7 @@ export function AppLayout() {
   <aside className="w-60 bg-white border-r border-slate/10 flex flex-col h-full">
       <div className="px-6 py-5 border-b border-slate/10">
         <Link to="/app" className="font-serif text-lg text-slate">
-          Movement Institute
+          Feldenkrais Institute
         </Link>
         <div className="text-[10px] uppercase tracking-widest text-sage mt-1">
           Student

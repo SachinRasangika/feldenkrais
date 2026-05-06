@@ -39,7 +39,7 @@ export function AppTopBar() {
     <header className="sticky top-0 z-40 bg-offwhite/85 backdrop-blur-xl border-b border-slate/10">
       <div className="max-w-5xl mx-auto px-5 md:px-6 h-16 flex items-center justify-between">
         <Link to="/app" className="font-serif text-lg tracking-wide text-slate">
-          Movement Institute
+          Feldenkrais Institute
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">

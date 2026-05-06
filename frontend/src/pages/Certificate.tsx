@@ -95,7 +95,7 @@ export function Certificate() {
             Certificate of Completion
           </p>
           <p className="text-sm text-slate/55 mb-8">
-            Movement Institute · Awarded to
+            Feldenkrais Institute · Awarded to
           </p>
 
           <h1 className="text-4xl md:text-5xl font-serif text-slate mb-3">
@@ -163,7 +163,7 @@ export function Certificate() {
                 MI
               </div>
               <div className="border-t border-slate/30 pt-1 text-[10px] uppercase tracking-widest text-slate/50">
-                Movement Institute
+                Feldenkrais Institute
               </div>
             </div>
           </div>

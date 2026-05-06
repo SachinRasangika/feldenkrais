@@ -18,7 +18,7 @@ export function AdminSettings() {
                 Institute name
               </label>
               <input
-                defaultValue="Movement Institute"
+                defaultValue="Feldenkrais Institute"
                 className="w-full px-3 py-2 border border-slate/15 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
               
             </div>

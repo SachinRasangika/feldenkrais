@@ -18,7 +18,7 @@ export function Resources() {
     <PageTransition>
       {/* 1. HERO */}
       <Hero
-        variant="split"
+        variant="centered"
         eyebrow="Library"
         title={
         <span>
@@ -79,10 +79,7 @@ export function Resources() {
                 </p>
                 <div className="inline-flex items-center text-base md:text-lg font-medium text-slate pb-2 border-b-2 border-slate group-hover:border-sage group-hover:text-sage transition-colors">
                   Read Article{' '}
-                  <ArrowRightIcon
-                    className="ml-2 md:ml-3"
-                    size={18}
-                    className="md:w-5 md:h-5" />
+                  <ArrowRightIcon className="ml-2 md:ml-3 h-[18px] w-[18px] md:h-5 md:w-5" />
                   
                 </div>
               </div>

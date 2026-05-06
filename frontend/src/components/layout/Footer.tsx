@@ -7,7 +7,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2">
-            <h3 className="font-serif text-2xl mb-6">Movement Institute</h3>
+            <h3 className="font-serif text-2xl mb-6">Feldenkrais Institute</h3>
             <p className="text-offwhite/70 max-w-md font-light leading-relaxed mb-8">
               A global educational platform dedicated to bodily awareness,
               neuroplasticity, and fluid movement. Transform your life through
@@ -97,7 +97,7 @@ export function Footer() {
 
         <div className="border-t border-offwhite/10 pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-offwhite/50 font-light">
           <p>
-            &copy; {new Date().getFullYear()} Movement Institute. All rights
+            &copy; {new Date().getFullYear()} Feldenkrais Institute. All rights
             reserved.
           </p>
           <p className="mt-4 md:mt-0">Designed with Kinetic Flow</p>

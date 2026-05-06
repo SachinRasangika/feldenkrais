@@ -22,12 +22,12 @@ export function Classes() {
     <PageTransition>
       {/* 1. HERO */}
       <Hero
-        variant="immersive"
+        variant="centered"
         image={IMAGES.classes}
-        eyebrow="Online Platform"
+        eyebrow="Online platform"
         title={
         <span>
-            Practice <em className="italic text-sage-light">anywhere.</em>
+            Practice <em className="italic text-sage">anywhere.</em>
           </span>
         }
         subtitle="Join our global community for weekly live classes and access to our extensive on-demand library."
@@ -35,9 +35,9 @@ export function Classes() {
         <Link to="/login">
             <Button
             size="lg"
-            className="w-full sm:w-auto text-base md:text-lg px-8 md:px-12 py-4 md:py-6 bg-sage text-offwhite hover:bg-sage-light shadow-2xl">
+            className="w-full sm:w-auto text-base md:text-lg px-8 md:px-12 py-4 md:py-6 bg-sage text-offwhite hover:bg-sage-light shadow-xl">
             
-              Start 7-Day Free Trial
+              Start 7-day free trial
             </Button>
           </Link>
         } />
